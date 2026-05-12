@@ -20,6 +20,7 @@ public class Product {
 
     private String name;
     private String category;
+    private String subcategory;
     
     private Double price;
     private Double originalPrice; // If different from price, means it's on sale
@@ -42,4 +43,7 @@ public class Product {
     // Used to figure out which section of the page to put it in
     // e.g. "NEW_ARRIVAL", "TRENDING", "TOP_RATED", "BEST_SELLER", "DEAL_OF_DAY", "GRID"
     private String section;
+    
+    @Column(columnDefinition = "TEXT")
+    private String description;
 }

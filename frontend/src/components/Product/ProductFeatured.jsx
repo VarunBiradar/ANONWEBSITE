@@ -1,25 +1,34 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useContext } from 'react';
+import { Link } from 'react-router-dom';
 import IonIcon from '../IonIcon';
 import api from '../../api/api';
+import { CartContext } from '../../context/CartContext';
 
-const ProductFeatured = () => {
+const ProductFeatured = ({ category }) => {
   const [products, setProducts] = useState([]);
+  const { addToCart } = useContext(CartContext);
 
   useEffect(() => {
-    api.get('/products?section=DEAL_OF_DAY').then(res => {
+    let url = '/products?section=DEAL_OF_DAY';
+    if (category) {
+      url += `&category=${encodeURIComponent(category)}`;
+    }
+    api.get(url).then(res => {
       setProducts(res.data);
     }).catch(err => console.error(err));
-  }, []);
+  }, [category]);
 
   return (
     <div className="product-featured">
-      <h2 className="title">Deal of the day</h2>
+      <h2 className="title">{category ? `${category} Deal of the day` : 'Deal of the day'}</h2>
       <div className="showcase-wrapper has-scrollbar">
         {products.map(product => (
           <div className="showcase-container" key={product.id}>
             <div className="showcase">
               <div className="showcase-banner">
-                <img src={product.imageUrl} alt={product.name} className="showcase-img" />
+                <Link to={`/product/${product.id}`}>
+                  <img src={product.imageUrl} alt={product.name} className="showcase-img" />
+                </Link>
               </div>
               <div className="showcase-content">
                 <div className="showcase-rating">
@@ -28,16 +37,16 @@ const ProductFeatured = () => {
                   ))}
                 </div>
                 <h3 className="showcase-title">
-                  <a href="#" className="showcase-title">{product.name}</a>
+                  <Link to={`/product/${product.id}`} className="showcase-title">{product.name}</Link>
                 </h3>
                 <p className="showcase-desc">
-                  Lorem ipsum dolor sit amet consectetur Lorem ipsum dolor dolor sit amet consectetur Lorem ipsum dolor
+                  {product.description || "Lorem ipsum dolor sit amet consectetur Lorem ipsum dolor dolor sit amet consectetur Lorem ipsum dolor"}
                 </p>
                 <div className="price-box">
                   <p className="price">₹{product.price.toFixed(2)}</p>
                   <del>₹{product.originalPrice.toFixed(2)}</del>
                 </div>
-                <button className="add-cart-btn">add to cart</button>
+                <button className="add-cart-btn" onClick={() => addToCart(product)}>add to cart</button>
                 <div className="showcase-status">
                   <div className="wrapper">
                     <p>already sold: <b>{product.soldCount}</b></p>

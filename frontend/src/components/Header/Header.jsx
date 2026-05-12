@@ -1,7 +1,11 @@
-import React from 'react';
+import React, { useContext } from 'react';
+import { Link } from 'react-router-dom';
 import IonIcon from '../IonIcon';
+import { CartContext } from '../../context/CartContext';
 
 const Header = () => {
+  const { cartCount } = useContext(CartContext);
+
   return (
     <header>
       <div className="header-top">
@@ -41,7 +45,10 @@ const Header = () => {
           <div className="header-user-actions">
             <button className="action-btn"><IonIcon name="person-outline" /></button>
             <button className="action-btn"><IonIcon name="heart-outline" /><span className="count">0</span></button>
-            <button className="action-btn"><IonIcon name="bag-handle-outline" /><span className="count">0</span></button>
+            <Link to="/cart" className="action-btn">
+              <IonIcon name="bag-handle-outline" />
+              <span className="count">{cartCount}</span>
+            </Link>
           </div>
         </div>
       </div>
@@ -49,12 +56,12 @@ const Header = () => {
       <nav className="desktop-navigation-menu">
         <div className="container">
           <ul className="desktop-menu-category-list">
-            <li className="menu-category"><a href="#" className="menu-title">Home</a></li>
+            <li className="menu-category"><Link to="/" className="menu-title">Home</Link></li>
             <li className="menu-category"><a href="#" className="menu-title">Categories</a></li>
-            <li className="menu-category"><a href="#" className="menu-title">Men's</a></li>
-            <li className="menu-category"><a href="#" className="menu-title">Women's</a></li>
-            <li className="menu-category"><a href="#" className="menu-title">Jewelry</a></li>
-            <li className="menu-category"><a href="#" className="menu-title">Perfume</a></li>
+            <li className="menu-category"><Link to="/category/Men's" className="menu-title">Men's</Link></li>
+            <li className="menu-category"><Link to="/category/Women's" className="menu-title">Women's</Link></li>
+            <li className="menu-category"><Link to="/category/Jewelry" className="menu-title">Jewelry</Link></li>
+            <li className="menu-category"><Link to="/category/Perfume" className="menu-title">Perfume</Link></li>
             <li className="menu-category"><a href="#" className="menu-title">Blog</a></li>
             <li className="menu-category"><a href="#" className="menu-title">Hot Offers</a></li>
           </ul>

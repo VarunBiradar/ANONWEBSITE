@@ -5,8 +5,6 @@ import ProductSidebar from '../components/Product/ProductSidebar';
 import ProductMinimal from '../components/Product/ProductMinimal';
 import ProductFeatured from '../components/Product/ProductFeatured';
 import ProductGrid from '../components/Product/ProductGrid';
-import Testimonial from '../components/Testimonial/Testimonial';
-import BlogSection from '../components/Blog/BlogSection';
 
 const Home = () => {
   return (
@@ -19,15 +17,24 @@ const Home = () => {
           <ProductSidebar />
           
           <div className="product-box">
-            <ProductMinimal />
-            <ProductFeatured />
-            <ProductGrid />
+            {/* Men's Section */}
+            <div className="category-segment" style={{ marginBottom: '60px' }}>
+              <h1 style={{ fontSize: '2.5rem', marginBottom: '20px', borderBottom: '2px solid var(--eerie-black)', paddingBottom: '10px' }}>Men's Collection</h1>
+              <ProductMinimal category="Men's" />
+              <ProductFeatured category="Men's" />
+              <ProductGrid category="Men's" />
+            </div>
+
+            {/* Women's Section */}
+            <div className="category-segment">
+              <h1 style={{ fontSize: '2.5rem', marginBottom: '20px', borderBottom: '2px solid var(--salmon-pink)', paddingBottom: '10px' }}>Women's Collection</h1>
+              <ProductMinimal category="Women's" />
+              <ProductFeatured category="Women's" />
+              <ProductGrid category="Women's" />
+            </div>
           </div>
         </div>
       </div>
-      
-      <Testimonial />
-      <BlogSection />
     </>
   );
 };

@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import api from '../../api/api';
 
 const CategorySection = () => {
@@ -22,10 +23,12 @@ const CategorySection = () => {
 
               <div className="category-content-box">
                 <div className="category-content-flex">
-                  <h3 className="category-item-title">{cat.name}</h3>
+                  <h3 className="category-item-title">
+                    <Link to={`/category/${cat.name}`} style={{ color: 'inherit', textDecoration: 'none' }}>{cat.name}</Link>
+                  </h3>
                   <p className="category-item-amount">({cat.itemCount})</p>
                 </div>
-                <a href="#" className="category-btn">Show all</a>
+                <Link to={`/category/${cat.name}`} className="category-btn">Show all</Link>
               </div>
             </div>
           ))}

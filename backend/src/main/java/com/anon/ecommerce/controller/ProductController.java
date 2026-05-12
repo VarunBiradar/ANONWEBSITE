@@ -17,14 +17,30 @@ public class ProductController {
     @GetMapping
     public List<Product> getAllProducts(
             @RequestParam(required = false) String section,
-            @RequestParam(required = false) String category
+            @RequestParam(required = false) String category,
+            @RequestParam(required = false) String subcategory
     ) {
+        List<Product> products = productRepository.findAll();
+
         if (section != null && !section.isEmpty()) {
-            return productRepository.findBySection(section);
-        } else if (category != null && !category.isEmpty()) {
-            return productRepository.findByCategoryIgnoreCase(category);
+            products = products.stream()
+                    .filter(p -> p.getSection() != null && p.getSection().equalsIgnoreCase(section))
+                    .toList();
         }
-        return productRepository.findAll();
+
+        if (category != null && !category.isEmpty()) {
+            products = products.stream()
+                    .filter(p -> p.getCategory() != null && p.getCategory().equalsIgnoreCase(category))
+                    .toList();
+        }
+
+        if (subcategory != null && !subcategory.isEmpty()) {
+            products = products.stream()
+                    .filter(p -> p.getSubcategory() != null && p.getSubcategory().equalsIgnoreCase(subcategory))
+                    .toList();
+        }
+
+        return products;
     }
 
     @GetMapping("/search")
